@@ -17,12 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let isDeleting = false;
     let typingSpeed = 90;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (typedElement && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         typedElement.textContent = words[0];
         document.querySelector('.typed-cursor')?.remove();
     }
 
     function typeEffect() {
+        if (!typedElement) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const currentWord = words[wordIndex];
 
@@ -57,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const currentScroll = window.scrollY;
 
+        if (!navbar) return;
         if (currentScroll > 50) {
             navbar.classList.add('scrolled');
         } else {
@@ -70,14 +72,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
-    navToggle.addEventListener('click', () => {
+    if (navToggle && navLinks) navToggle.addEventListener('click', () => {
         navToggle.classList.toggle('active');
         navLinks.classList.toggle('active');
         document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
     });
 
     // Close mobile nav when a link is clicked
-    navLinks.querySelectorAll('.nav-link').forEach(link => {
+    if (navLinks) navLinks.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
             navToggle.classList.remove('active');
             navLinks.classList.remove('active');
@@ -202,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
-    contactForm.addEventListener('submit', (e) => {
+    if (contactForm) contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
         const name = document.getElementById('name').value.trim();
@@ -225,13 +227,40 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Open the visitor's email app with the message pre-filled
+        // Most visitors use webmail, so open a Gmail compose window (pre-filled),
+        // and offer the regular mail app + copy-address as fallbacks.
+        const TO = 'nijinsreeni.work@gmail.com';
         const body = `${message}\n\n— ${name} (${email})`;
-        const mailto = `mailto:nijinsreeni.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mailto;
+        const q = `su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TO)}&${q}`;
+        const mailtoUrl = `mailto:${TO}?${q}`;
 
-        formStatus.textContent = '✓ Opening your email app — just hit send there.';
+        window.open(gmailUrl, '_blank', 'noopener');
+
         formStatus.className = 'form-status success';
+        formStatus.textContent = '';
+        formStatus.append('✓ Gmail opened in a new tab — press Send there. Didn\'t open? ');
+        const mk = (label, href) => {
+            const a = document.createElement('a');
+            a.textContent = label;
+            a.href = href;
+            if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+            a.style.textDecoration = 'underline';
+            return a;
+        };
+        formStatus.append(mk('Open Gmail', gmailUrl), ' · ', mk('Use my email app', mailtoUrl), ' · ');
+        const copy = document.createElement('a');
+        copy.href = '#';
+        copy.textContent = 'Copy my email';
+        copy.style.textDecoration = 'underline';
+        copy.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            (navigator.clipboard ? navigator.clipboard.writeText(TO) : Promise.reject())
+                .then(() => { copy.textContent = 'Copied ✓'; })
+                .catch(() => { copy.textContent = TO; });
+        });
+        formStatus.append(copy);
     });
 
     // ---- Smooth scroll for anchor links ----
