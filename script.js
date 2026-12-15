@@ -17,7 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let isDeleting = false;
     let typingSpeed = 90;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        typedElement.textContent = words[0];
+        document.querySelector('.typed-cursor')?.remove();
+    }
+
     function typeEffect() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const currentWord = words[wordIndex];
 
         if (isDeleting) {
@@ -219,23 +225,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Simulate sending
-        const submitBtn = contactForm.querySelector('.btn-submit');
-        submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'Sending...';
+        // Open the visitor's email app with the message pre-filled
+        const body = `${message}\n\n— ${name} (${email})`;
+        const mailto = `mailto:nijinsreeni.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
 
-        setTimeout(() => {
-            formStatus.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
-            formStatus.className = 'form-status success';
-            contactForm.reset();
-            submitBtn.disabled = false;
-            submitBtn.querySelector('span').textContent = 'Send Message';
-
-            setTimeout(() => {
-                formStatus.textContent = '';
-                formStatus.className = 'form-status';
-            }, 5000);
-        }, 1500);
+        formStatus.textContent = '✓ Opening your email app — just hit send there.';
+        formStatus.className = 'form-status success';
     });
 
     // ---- Smooth scroll for anchor links ----

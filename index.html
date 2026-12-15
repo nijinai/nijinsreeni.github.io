@@ -7,6 +7,15 @@
     <title>Nijin Sreeni — Portfolio</title>
     <meta name="description"
         content="Portfolio of Nijin Sreeni — Electronics & Communication Engineering student specializing in Embedded Systems, IoT, and Intelligent Automation.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="avatar.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nijin Sreeni — Embedded Systems &amp; IoT Portfolio">
+    <meta property="og:description"
+        content="ECE student building embedded systems, robotics, IoT devices and intelligent automation. Award-winning projects.">
+    <meta property="og:image" content="og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -20,7 +29,10 @@
     <!-- ===================== NAVBAR ===================== -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-
+            <a href="#hero" class="nav-logo" aria-label="Back to top">
+                <img src="avatar.webp" alt="" class="nav-avatar" width="36" height="36">
+                <span>Nijin<span class="logo-dot">.</span></span>
+            </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -127,7 +139,6 @@
             <div class="scroll-line"></div>
             <span>Scroll</span>
         </div>
-        </div>
     </section>
 
     <!-- ===================== ABOUT ===================== -->
@@ -139,17 +150,27 @@
             </div>
             <div class="about-grid">
                 <div class="about-image-wrapper reveal">
-                    <div class="about-image">
-                        <div class="about-image-placeholder">
-                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5">
-                                <circle cx="12" cy="8" r="4" />
-                                <path d="M20 21a8 8 0 1 0-16 0" />
-                            </svg>
-                        </div>
-                        <div class="about-image-border"></div>
-                    </div>
                     <div class="about-image-dots"></div>
+                    <div class="about-image-frame">
+                        <div class="about-image">
+                            <picture>
+                                <source srcset="profile.webp" type="image/webp">
+                                <img src="profile.jpg" alt="Portrait of Nijin Sreeni" width="800" height="1000"
+                                    loading="lazy">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="about-badge about-badge-status">
+                        <span class="status-dot"></span>
+                        Open to internships
+                    </div>
+                    <div class="about-badge about-badge-role">
+                        <span class="about-badge-icon">⚡</span>
+                        <span>
+                            <strong>Embedded &amp; IoT</strong>
+                            <small>ECE @ Christ College</small>
+                        </span>
+                    </div>
                 </div>
                 <div class="about-info reveal">
                     <h3 class="about-headline">
@@ -298,12 +319,8 @@
                 <!-- Project 1: Smart Irrigation -->
                 <div class="project-card reveal" data-category="iot">
                     <a href="project-irrigation.html" class="project-image project-img-irrigation">
-                        <div class="project-image-placeholder">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                            </svg>
-                        </div>
+                        <img src="irrigation-setup.jpg" alt="Smart irrigation system prototype" loading="lazy">
+                        <span class="project-badge">🏆 Best Design Award</span>
                     </a>
                     <div class="project-info">
                         <div class="project-tags">
@@ -341,14 +358,8 @@
                 <!-- Project 2: FireTrack -->
                 <div class="project-card reveal" data-category="embedded">
                     <a href="project-firetrack.html" class="project-image project-img-firetrack">
-                        <div class="project-image-placeholder">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5">
-                                <path
-                                    d="M12 2c1 3 2.5 3.5 3.5 4.5A5 5 0 0 1 17 10c0 3.5-2.5 6-5 6s-5-2.5-5-6c0-1 .5-2 1-3 1 2 2 3 3-1z" />
-                                <path d="M10 15.5c1 .5 2 .5 3 0" />
-                            </svg>
-                        </div>
+                        <img src="firetrack-prototype.jpg" alt="FireTrack prototype on the VEGA processor board" loading="lazy">
+                        <span class="project-badge">🥉 3rd Place — Vegathon</span>
                     </a>
                     <div class="project-info">
                         <div class="project-tags">
@@ -389,15 +400,7 @@
                 <!-- Project 3: GIDEON Voice Assistant -->
                 <div class="project-card reveal" data-category="ai">
                     <a href="project-gideon.html" class="project-image project-img-gideon">
-                        <div class="project-image-placeholder">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5">
-                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                                <line x1="12" y1="19" x2="12" y2="23" />
-                                <line x1="8" y1="23" x2="16" y2="23" />
-                            </svg>
-                        </div>
+                        <img src="gideon-presentation.jpg" alt="GIDEON offline voice assistant presentation" loading="lazy">
                     </a>
                     <div class="project-info">
                         <div class="project-tags">
@@ -437,16 +440,8 @@
                 <!-- Project 4: Autonomous Service Robot -->
                 <div class="project-card reveal" data-category="embedded">
                     <a href="project-robotics.html" class="project-image project-img-robotics">
-                        <div class="project-image-placeholder">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5">
-                                <rect x="3" y="11" width="18" height="10" rx="2" />
-                                <circle cx="12" cy="5" r="2" />
-                                <path d="M12 7v4" />
-                                <line x1="8" y1="16" x2="8" y2="16" />
-                                <line x1="16" y1="16" x2="16" y2="16" />
-                            </svg>
-                        </div>
+                        <img src="robotics-robot.jpg" alt="Autonomous service and hospitality robot" loading="lazy">
+                        <span class="project-badge">🏅 Kerala Business Conclave 2026</span>
                     </a>
                     <div class="project-info">
                         <div class="project-tags">
@@ -839,8 +834,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <a href="#hero" class="footer-logo">
-                </a>
+                <a href="#hero" class="footer-logo">Nijin<span class="logo-dot">.</span></a>
                 <p class="footer-text">Designed & Built with ❤️ by Nijin Sreeni</p>
                 <p class="footer-copyright">&copy; 2026 All rights reserved.</p>
             </div>
