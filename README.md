@@ -2,7 +2,7 @@
 
 Personal engineering portfolio featuring embedded systems projects, autonomous robotics development, IoT solutions, and hardware prototyping.
 
-Live Site: [nijinsreeni.github.io](https://nijinsreeni.github.io)
+Live Site: [nijinsreeni.github.io](https://nijinai.github.io/nijinsreeni.github.io/)
 
 ---
 
