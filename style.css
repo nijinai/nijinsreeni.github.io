@@ -1076,6 +1076,21 @@ ul {
     transform: scale(1.06);
 }
 
+/* Tall photos (e.g. the robot): show the whole thing instead of cropping */
+.project-image img.fit-contain {
+    object-fit: contain;
+    padding: 10px 0;
+}
+
+.project-card:hover .project-image img.fit-contain {
+    transform: scale(1.03);
+}
+
+/* Group photos: keep heads in frame */
+.project-image img.pos-top {
+    object-position: center 25%;
+}
+
 .project-badge {
     position: absolute;
     top: 14px;

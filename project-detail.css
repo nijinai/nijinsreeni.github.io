@@ -130,14 +130,8 @@
 
 /* ---- Gallery ---- */
 .gallery-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 16px;
-}
-
-.gallery-main {
-    grid-row: span 2;
+    column-count: 2;
+    column-gap: 16px;
 }
 
 .gallery-item {
@@ -145,12 +139,15 @@
     overflow: hidden;
     position: relative;
     border: 1px solid var(--border-color);
+    break-inside: avoid;
+    margin-bottom: 16px;
 }
 
+/* Show every photo in full — never crop people out */
 .gallery-item img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    display: block;
     transition: transform var(--transition-slow);
 }
 
@@ -526,11 +523,7 @@
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery-main {
-        grid-row: span 1;
+        column-count: 1;
     }
 
     .content-sidebar {
